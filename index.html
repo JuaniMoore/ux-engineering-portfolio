@@ -1,20 +1,175 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UX Engineering Portfolio</title>
-  <style>
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-    .card { background: #1e293b; padding: 2rem; border-radius: 12px; border: 1px solid #334155; text-align: center; max-width: 500px; }
-    h1 { color: #38bdf8; margin-bottom: 0.5rem; }
-    p { color: #94a3b8; line-height: 1.5; }
-  </style>
+  <title>UX Engineering & Performance Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body>
-  <div class="card">
-    <h1>UX Engineering & Performance</h1>
-    <p>Sitio en construcción. Próximamente casos de estudio de auditorías UX y optimización de rendimiento.</p>
-  </div>
-</body>
-</html>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
+
+  <nav class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2 font-bold text-lg tracking-tight">
+        <i data-lucide="layout" class="text-cyan-400 w-5 h-5"></i>
+        <span>UX Engineering <span class="text-cyan-400">Lab</span></span>
+      </div>
+      <div class="flex items-center gap-6 text-sm font-medium text-slate-400">
+        <a href="#servicios" class="hover:text-cyan-400 transition-colors">Servicios</a>
+        <a href="#casos" class="hover:text-cyan-400 transition-colors">Casos de Estudio</a>
+        <a href="#contacto" class="px-4 py-2 rounded-lg bg-cyan-500 text-slate-950 font-semibold hover:bg-cyan-400 transition-colors">Contactar</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="pt-36 pb-20 px-6 max-w-5xl mx-auto text-center">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-800/50 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-8">
+      <i data-lucide="zap" class="w-3.5 h-3.5"></i> UX & Performance Consulting
+    </div>
+    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+      Optimizamos la experiencia y el rendimiento de tus <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">flujos digitales</span>.
+    </h1>
+    <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+      Auditamos interfaces web, eliminamos fricciones en la navegación y optimizamos el código Front-End para aumentar las conversiones de tu producto.
+    </p>
+    <div class="flex flex-col sm:flex-row justify-center gap-4">
+      <a href="#casos" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-cyan-500 text-slate-950 font-semibold hover:bg-cyan-400 transition-colors shadow-lg shadow-cyan-500/20">
+        Ver Casos de Estudio <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+      <a href="#contacto" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-slate-900 border border-slate-800 font-semibold hover:bg-slate-800 transition-colors">
+        Solicitar Auditoría
+      </a>
+    </div>
+  </header>
+
+  <section id="servicios" class="py-20 border-t border-slate-900 bg-slate-900/40">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center max-w-xl mx-auto mb-16">
+        <h2 class="text-2xl md:text-3xl font-bold mb-4">¿En qué nos enfocamos?</h2>
+        <p class="text-slate-400">Combinamos evaluación heurística de usabilidad con ingeniería de software de alto rendimiento.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800/80 hover:border-cyan-500/30 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-cyan-950/80 border border-cyan-800/50 flex items-center justify-center text-cyan-400 mb-6">
+            <i data-lucide="search" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Auditoría Heurística UX</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Identificamos trabas visuales, mensajes confusos y problemas de carga cognitiva en flujos críticos (registro, checkout, formularios).
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800/80 hover:border-cyan-500/30 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-cyan-950/80 border border-cyan-800/50 flex items-center justify-center text-cyan-400 mb-6">
+            <i data-lucide="gauge" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Core Web Vitals & Speed</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Medimos tiempos de carga reales (LCP, INP, CLS) y optimizamos renderizado e imágenes para bajar la tasa de rebote.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800/80 hover:border-cyan-500/30 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-cyan-950/80 border border-cyan-800/50 flex items-center justify-center text-cyan-400 mb-6">
+            <i data-lucide="code-2" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Refactor & Design Systems</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Entregamos soluciones técnicas en TypeScript/Angular/React listas para integrar en el código base de tu equipo.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section id="casos" class="py-20 border-t border-slate-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold mb-2">Casos de Estudio</h2>
+          <p class="text-slate-400">Análisis detallados de optimización en aplicaciones reales.</p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <article class="group rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden hover:border-slate-700 transition-all">
+          <div class="h-48 bg-gradient-to-br from-slate-800 to-slate-950 border-b border-slate-800 flex items-center justify-center p-6">
+            <div class="text-center">
+              <span class="text-xs font-mono text-cyan-400 bg-cyan-950 px-3 py-1 rounded-full border border-cyan-800">E-Commerce Flow</span>
+              <p class="text-slate-5¡Buenísimo! Tener el despliegue listo desde el día uno ahorra muchísimos dolores de cabeza después. 
+
+```tsx
+import React from 'react';
+
+export default function AppLayout() {
+  return (
+    <div className="app-container min-h-screen flex flex-col">
+      
+      {/* 1. Header / Barra de Navegación */}
+      <header className="navbar border-b p-4 flex justify-between items-center">
+        <div className="logo font-bold text-xl">
+          <span>MiProyecto</span>
+        </div>
+        <nav className="nav-links flex gap-4">
+          <a href="#inicio" className="hover:underline">Inicio</a>
+          <a href="#explorar" className="hover:underline">Explorar</a>
+          <a href="#contacto" className="hover:underline">Contacto</a>
+        </nav>
+        <div className="actions">
+          {/* Botón de acción, perfil o selector de tema */}
+          <button className="btn-primary">Acción</button>
+        </div>
+      </header>
+
+      {/* 2. Cuerpos Principales (Layout con Sidebar opcional) */}
+      <div className="main-content flex-1 grid grid-cols-1 md:grid-cols-12 gap-4 p-6">
+        
+        {/* Panel Lateral / Sidebar (Opcional) */}
+        <aside className="sidebar md:col-span-3 border-r pr-4 hidden md:block">
+          <h2 className="text-lg font-semibold mb-3">Filtros / Menú</h2>
+          <ul className="space-y-2">
+            <li><button className="w-full text-left">Opción 1</button></li>
+            <li><button className="w-full text-left">Opción 2</button></li>
+          </ul>
+        </aside>
+
+        {/* Áreas de Contenido Principal */}
+        <main className="feed md:col-span-9 space-y-6">
+          
+          {/* Encabezado de la Sección Actual */}
+          <section className="hero-banner p-6 bg-slate-100 rounded-lg">
+            <h1 className="text-2xl font-bold mb-2">Título de la Sección</h1>
+            <p className="text-gray-600">Descripción breve o banner informativo.</p>
+          </section>
+
+          {/* Grilla de Contenidos / Tarjetas */}
+          <section className="content-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {/* Componente Card Placeholder 1 */}
+            <div className="card p-4 border rounded shadow-sm">
+              <div className="h-32 bg-gray-200 rounded mb-3"></div>
+              <h3 className="font-bold">Ítem 1</h3>
+              <p className="text-sm text-gray-500">Detalles o descripción...</p>
+            </div>
+
+            {/* Componente Card Placeholder 2 */}
+            <div className="card p-4 border rounded shadow-sm">
+              <div className="h-32 bg-gray-200 rounded mb-3"></div>
+              <h3 className="font-bold">Ítem 2</h3>
+              <p className="text-sm text-gray-500">Detalles o descripción...</p>
+            </div>
+          </section>
+
+        </main>
+      </div>
+
+      {/* 3. Pie de página */}
+      <footer className="footer border-t p-4 text-center text-sm text-gray-500 mt-auto">
+        <p>© 2026 MiProyecto - Todos los derechos reservados.</p>
+      </footer>
+
+    </div>
+  );
+}
