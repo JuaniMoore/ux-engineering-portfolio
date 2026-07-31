@@ -1,175 +1,559 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UX Engineering & Performance Lab</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-</head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
+  
+  <!-- SEO & Primary Meta Tags -->
+  <title>UX Engineering & Performance Lab | Cult UI Edition</title>
+  <meta name="title" content="UX Engineering & Performance Lab | Auditorías UX, Speed & Design Systems">
+  <meta name="description" content="Optimizamos la experiencia de usuario (UX), aceleramos tus Core Web Vitals y refactorizamos tu código Front-End (React, Angular, TypeScript, .NET) para maximizar las conversiones de tu producto digital.">
+  <meta name="keywords" content="UX Engineering, Web Performance, Core Web Vitals, Auditoría Heurística, Design Systems, TypeScript, React, Angular, .NET, Cult UI, WCAG AA">
+  <meta name="author" content="UX Engineering & Performance Lab">
 
-  <nav class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-2 font-bold text-lg tracking-tight">
-        <i data-lucide="layout" class="text-cyan-400 w-5 h-5"></i>
-        <span>UX Engineering <span class="text-cyan-400">Lab</span></span>
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://juanimoore.github.io/ux-engineering-portfolio/">
+  <meta property="og:title" content="UX Engineering & Performance Lab">
+  <meta property="og:description" content="Auditorías Heurísticas de UX, optimización de Core Web Vitals y refactorización de código para productos digitales.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f4f4f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2' ry='2'/><line x1='8' y1='21' x2='16' y2='21'/><line x1='12' y1='17' x2='12' y2='21'/></svg>">
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            zinc: {
+              950: '#09090b',
+              900: '#18181b',
+              850: '#202023',
+              800: '#27272a',
+              700: '#3f3f46',
+              400: '#a1a1aa',
+              300: '#d4d4d8',
+              200: '#e4e4e7',
+              100: '#f4f4f5',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+    /* Cult UI Border Highlight Card */
+    .cult-card {
+      background-color: rgba(24, 24, 27, 0.5);
+      border: 1px solid rgba(39, 39, 42, 0.8);
+      transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cult-card:hover {
+      border-color: rgba(113, 113, 122, 0.6);
+      background-color: rgba(24, 24, 27, 0.8);
+    }
+
+    /* Cult UI Primary Button Shimmer & Laser Border Effect */
+    @keyframes shimmer-move {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    
+    .btn-primary-cult {
+      position: relative;
+      background: #f4f4f5;
+      color: #09090b;
+      font-weight: 600;
+      border-radius: 0.5rem;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2) inset, 0 2px 4px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
+    
+    .btn-primary-cult::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+      background-size: 200% 100%;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .btn-primary-cult:hover {
+      background: #ffffff;
+      box-shadow: 0 0 25px -2px rgba(244, 244, 245, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+      transform: translateY(-1px);
+    }
+    .btn-primary-cult:hover::before {
+      opacity: 1;
+      animation: shimmer-move 2s infinite linear;
+    }
+    .btn-primary-cult:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    /* Cult UI Secondary Outline Button Effect */
+    .btn-secondary-cult {
+      background: rgba(24, 24, 27, 0.5);
+      border: 1px solid rgba(39, 39, 42, 0.8);
+      color: #d4d4d8;
+      border-radius: 0.5rem;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-secondary-cult:hover {
+      background: rgba(39, 39, 42, 0.7);
+      border-color: rgba(113, 113, 122, 0.7);
+      color: #f4f4f5;
+      transform: scale(1.03);
+      box-shadow: 0 0 15px -3px rgba(113, 113, 122, 0.2);
+    }
+    .btn-secondary-cult:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-zinc-100 selection:text-zinc-950 min-h-screen flex flex-col relative overflow-x-hidden">
+
+  <!-- CANVAS FONDO REACTIVO AL MOUSE (LIGHTWEIGHT NATIVE JS SPOTLIGHT GRID) -->
+  <canvas id="bg-canvas" class="fixed inset-0 pointer-events-none -z-10 w-full h-full" aria-hidden="true"></canvas>
+
+  <!-- Accesibilidad: Saltador -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:bg-zinc-100 focus:text-zinc-950 focus:font-semibold focus:rounded-md">
+    Saltar al contenido principal
+  </a>
+
+  <!-- NAVBAR CULT UI -->
+  <nav class="fixed top-0 w-full z-50 bg-zinc-950/70 backdrop-blur-md border-b border-zinc-800/50" aria-label="Navegación principal">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      
+      <!-- LOGO -->
+      <a href="#" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400 rounded-md p-1">
+        <div class="w-7 h-7 rounded-md bg-zinc-100 text-zinc-950 flex items-center justify-center font-mono font-bold text-xs">
+          UX
+        </div>
+        <span>UX Engineering <span class="text-zinc-400 font-normal">Lab</span></span>
+        <span class="ml-1 text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 hidden sm:inline-block">v2.5</span>
+      </a>
+
+      <!-- NAV LINKS (DESKTOP) -->
+      <div class="hidden md:flex items-center gap-6 text-xs font-medium text-zinc-400">
+        <a href="#servicios" class="hover:text-zinc-100 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400 rounded px-1.5 py-1">Servicios</a>
+        <a href="#casos" class="hover:text-zinc-100 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400 rounded px-1.5 py-1">Casos de Estudio</a>
+        <a href="#equipo" class="hover:text-zinc-100 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400 rounded px-1.5 py-1">Equipo</a>
+        <a href="#contacto" class="btn-primary-cult px-3.5 py-1.5 text-xs inline-flex items-center gap-1">
+          Solicitar Auditoría
+        </a>
       </div>
-      <div class="flex items-center gap-6 text-sm font-medium text-slate-400">
-        <a href="#servicios" class="hover:text-cyan-400 transition-colors">Servicios</a>
-        <a href="#casos" class="hover:text-cyan-400 transition-colors">Casos de Estudio</a>
-        <a href="#contacto" class="px-4 py-2 rounded-lg bg-cyan-500 text-slate-950 font-semibold hover:bg-cyan-400 transition-colors">Contactar</a>
-      </div>
+
+      <!-- BOTÓN MENÚ MÓVIL -->
+      <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú" class="md:hidden p-1.5 rounded-md text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+
+    </div>
+
+    <!-- MENÚ MÓVIL -->
+    <div id="mobile-menu" class="hidden md:hidden border-b border-zinc-800 bg-zinc-950/95 px-4 pt-3 pb-5 space-y-2">
+      <a href="#servicios" class="mobile-link block px-3 py-2 rounded-md text-sm font-medium text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900">Servicios</a>
+      <a href="#casos" class="mobile-link block px-3 py-2 rounded-md text-sm font-medium text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900">Casos de Estudio</a>
+      <a href="#equipo" class="mobile-link block px-3 py-2 rounded-md text-sm font-medium text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900">Equipo</a>
+      <a href="#contacto" class="mobile-link btn-primary-cult block text-center px-4 py-2.5 text-sm">Solicitar Auditoría</a>
     </div>
   </nav>
 
-  <header class="pt-36 pb-20 px-6 max-w-5xl mx-auto text-center">
-    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-800/50 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-8">
-      <i data-lucide="zap" class="w-3.5 h-3.5"></i> UX & Performance Consulting
-    </div>
-    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6">
-      Optimizamos la experiencia y el rendimiento de tus <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">flujos digitales</span>.
-    </h1>
-    <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-      Auditamos interfaces web, eliminamos fricciones en la navegación y optimizamos el código Front-End para aumentar las conversiones de tu producto.
-    </p>
-    <div class="flex flex-col sm:flex-row justify-center gap-4">
-      <a href="#casos" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-cyan-500 text-slate-950 font-semibold hover:bg-cyan-400 transition-colors shadow-lg shadow-cyan-500/20">
-        Ver Casos de Estudio <i data-lucide="arrow-right" class="w-4 h-4"></i>
-      </a>
-      <a href="#contacto" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-slate-900 border border-slate-800 font-semibold hover:bg-slate-800 transition-colors">
-        Solicitar Auditoría
-      </a>
-    </div>
-  </header>
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="main-content" class="flex-grow">
 
-  <section id="servicios" class="py-20 border-t border-slate-900 bg-slate-900/40">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center max-w-xl mx-auto mb-16">
-        <h2 class="text-2xl md:text-3xl font-bold mb-4">¿En qué nos enfocamos?</h2>
-        <p class="text-slate-400">Combinamos evaluación heurística de usabilidad con ingeniería de software de alto rendimiento.</p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800/80 hover:border-cyan-500/30 transition-all">
-          <div class="w-12 h-12 rounded-xl bg-cyan-950/80 border border-cyan-800/50 flex items-center justify-center text-cyan-400 mb-6">
-            <i data-lucide="search" class="w-6 h-6"></i>
-          </div>
-          <h3 class="text-xl font-bold mb-3">Auditoría Heurística UX</h3>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            Identificamos trabas visuales, mensajes confusos y problemas de carga cognitiva en flujos críticos (registro, checkout, formularios).
-          </p>
-        </div>
-
-        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800/80 hover:border-cyan-500/30 transition-all">
-          <div class="w-12 h-12 rounded-xl bg-cyan-950/80 border border-cyan-800/50 flex items-center justify-center text-cyan-400 mb-6">
-            <i data-lucide="gauge" class="w-6 h-6"></i>
-          </div>
-          <h3 class="text-xl font-bold mb-3">Core Web Vitals & Speed</h3>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            Medimos tiempos de carga reales (LCP, INP, CLS) y optimizamos renderizado e imágenes para bajar la tasa de rebote.
-          </p>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800/80 hover:border-cyan-500/30 transition-all">
-          <div class="w-12 h-12 rounded-xl bg-cyan-950/80 border border-cyan-800/50 flex items-center justify-center text-cyan-400 mb-6">
-            <i data-lucide="code-2" class="w-6 h-6"></i>
-          </div>
-          <h3 class="text-xl font-bold mb-3">Refactor & Design Systems</h3>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            Entregamos soluciones técnicas en TypeScript/Angular/React listas para integrar en el código base de tu equipo.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-  
-  <section id="casos" class="py-20 border-t border-slate-900">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
-        <div>
-          <h2 class="text-2xl md:text-3xl font-bold mb-2">Casos de Estudio</h2>
-          <p class="text-slate-400">Análisis detallados de optimización en aplicaciones reales.</p>
-        </div>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-8">
-        <article class="group rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden hover:border-slate-700 transition-all">
-          <div class="h-48 bg-gradient-to-br from-slate-800 to-slate-950 border-b border-slate-800 flex items-center justify-center p-6">
-            <div class="text-center">
-              <span class="text-xs font-mono text-cyan-400 bg-cyan-950 px-3 py-1 rounded-full border border-cyan-800">E-Commerce Flow</span>
-              <p class="text-slate-5¡Buenísimo! Tener el despliegue listo desde el día uno ahorra muchísimos dolores de cabeza después. 
-
-```tsx
-import React from 'react';
-
-export default function AppLayout() {
-  return (
-    <div className="app-container min-h-screen flex flex-col">
+    <!-- HERO SECTION -->
+    <header class="pt-32 pb-20 md:pt-40 md:pb-28 px-4 sm:px-6 max-w-5xl mx-auto text-center relative">
       
-      {/* 1. Header / Barra de Navegación */}
-      <header className="navbar border-b p-4 flex justify-between items-center">
-        <div className="logo font-bold text-xl">
-          <span>MiProyecto</span>
-        </div>
-        <nav className="nav-links flex gap-4">
-          <a href="#inicio" className="hover:underline">Inicio</a>
-          <a href="#explorar" className="hover:underline">Explorar</a>
-          <a href="#contacto" className="hover:underline">Contacto</a>
-        </nav>
-        <div className="actions">
-          {/* Botón de acción, perfil o selector de tema */}
-          <button className="btn-primary">Acción</button>
-        </div>
-      </header>
-
-      {/* 2. Cuerpos Principales (Layout con Sidebar opcional) */}
-      <div className="main-content flex-1 grid grid-cols-1 md:grid-cols-12 gap-4 p-6">
-        
-        {/* Panel Lateral / Sidebar (Opcional) */}
-        <aside className="sidebar md:col-span-3 border-r pr-4 hidden md:block">
-          <h2 className="text-lg font-semibold mb-3">Filtros / Menú</h2>
-          <ul className="space-y-2">
-            <li><button className="w-full text-left">Opción 1</button></li>
-            <li><button className="w-full text-left">Opción 2</button></li>
-          </ul>
-        </aside>
-
-        {/* Áreas de Contenido Principal */}
-        <main className="feed md:col-span-9 space-y-6">
-          
-          {/* Encabezado de la Sección Actual */}
-          <section className="hero-banner p-6 bg-slate-100 rounded-lg">
-            <h1 className="text-2xl font-bold mb-2">Título de la Sección</h1>
-            <p className="text-gray-600">Descripción breve o banner informativo.</p>
-          </section>
-
-          {/* Grilla de Contenidos / Tarjetas */}
-          <section className="content-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {/* Componente Card Placeholder 1 */}
-            <div className="card p-4 border rounded shadow-sm">
-              <div className="h-32 bg-gray-200 rounded mb-3"></div>
-              <h3 className="font-bold">Ítem 1</h3>
-              <p className="text-sm text-gray-500">Detalles o descripción...</p>
-            </div>
-
-            {/* Componente Card Placeholder 2 */}
-            <div className="card p-4 border rounded shadow-sm">
-              <div className="h-32 bg-gray-200 rounded mb-3"></div>
-              <h3 className="font-bold">Ítem 2</h3>
-              <p className="text-sm text-gray-500">Detalles o descripción...</p>
-            </div>
-          </section>
-
-        </main>
+      <!-- BADGE / PILL CULT UI -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-zinc-900/80 border border-zinc-800 text-zinc-300 text-xs font-mono tracking-tight mb-8">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>CULT UI INTERACTION ENGINE • 2 UX ENGINEERS</span>
       </div>
 
-      {/* 3. Pie de página */}
-      <footer className="footer border-t p-4 text-center text-sm text-gray-500 mt-auto">
-        <p>© 2026 MiProyecto - Todos los derechos reservados.</p>
-      </footer>
+      <!-- TITULAR HEADLINE -->
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-zinc-100 leading-[1.15] max-w-4xl mx-auto mb-6">
+        High-Performance Web Engineering &amp; UX Audits
+      </h1>
 
+      <!-- SUBTÍTULO -->
+      <p class="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
+        Eliminamos fricciones de usabilidad y cuellos de botella en el rendimiento web. Refactorizamos código Front-End (<span class="font-mono text-zinc-200 text-sm">TypeScript, React, Angular, .NET</span>) para maximizar tu tasa de conversión.
+      </p>
+
+      <!-- BOTONES CTAs CON MICRO-INTERACCIONES CULT UI -->
+      <div class="flex flex-col sm:flex-row justify-center items-center gap-3.5 mb-16">
+        
+        <!-- PRIMARY CTA: SHIMMER LASER BORDER -->
+        <a href="#casos" class="btn-primary-cult w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm">
+          Ver Casos de Estudio
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+
+        <!-- SECONDARY CTA: OUTLINE WITH SMOOTH SCALE -->
+        <a href="#contacto" class="btn-secondary-cult w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm">
+          <i data-lucide="terminal" class="w-4 h-4 text-zinc-400"></i>
+          Solicitar Auditoría UX/Speed
+        </a>
+
+      </div>
+
+      <!-- STRIP DE MÉTRICAS TÉCNICAS -->
+      <div class="pt-8 border-t border-zinc-800/60 max-w-3xl mx-auto">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3 rounded-lg bg-zinc-900/40 border border-zinc-800/80 text-left">
+            <div class="text-[11px] font-mono text-zinc-400 uppercase">Lighthouse</div>
+            <div class="text-sm font-mono font-semibold text-zinc-100 mt-1 flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> 99 / 100</div>
+          </div>
+          <div class="p-3 rounded-lg bg-zinc-900/40 border border-zinc-800/80 text-left">
+            <div class="text-[11px] font-mono text-zinc-400 uppercase">LCP Speed</div>
+            <div class="text-sm font-mono font-semibold text-zinc-100 mt-1 flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> &lt; 1.1s</div>
+          </div>
+          <div class="p-3 rounded-lg bg-zinc-900/40 border border-zinc-800/80 text-left">
+            <div class="text-[11px] font-mono text-zinc-400 uppercase">INP Response</div>
+            <div class="text-sm font-mono font-semibold text-zinc-100 mt-1 flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> 42 ms</div>
+          </div>
+          <div class="p-3 rounded-lg bg-zinc-900/40 border border-zinc-800/80 text-left">
+            <div class="text-[11px] font-mono text-zinc-400 uppercase">Accesibilidad</div>
+            <div class="text-sm font-mono font-semibold text-zinc-100 mt-1 flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> WCAG 2.1 AA</div>
+          </div>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- PILARES / SERVICIOS -->
+    <section id="servicios" class="py-20 border-t border-zinc-800/60 bg-zinc-950/60">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="mb-12">
+          <div class="text-xs font-mono text-zinc-400 uppercase tracking-wider mb-2">Core Competencies</div>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-100">Pilares de Trabajo &amp; Metodología</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5">
+          <article class="cult-card rounded-xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300 mb-5">
+                <i data-lucide="search" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-base font-semibold text-zinc-100 mb-2">Auditoría Heurística UX</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed mb-6">Análisis heurístico basado en las 10 reglas de Nielsen. Identificamos puntos de fricción cognitiva en checkout, onboarding y flujos complejos.</p>
+            </div>
+            <div class="pt-4 border-t border-zinc-800/60 flex flex-wrap gap-1.5">
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 text-zinc-400 border border-zinc-800">Heuristics</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 text-zinc-400 border border-zinc-800">CRO</span>
+            </div>
+          </article>
+
+          <article class="cult-card rounded-xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300 mb-5">
+                <i data-lucide="gauge" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-base font-semibold text-zinc-100 mb-2">Core Web Vitals &amp; Speed</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed mb-6">Medición y optimización real de LCP, INP y CLS. Reducción de JS bundle, lazy loading crítico y priorización de assets en cliente.</p>
+            </div>
+            <div class="pt-4 border-t border-zinc-800/60 flex flex-wrap gap-1.5">
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 text-zinc-400 border border-zinc-800">LCP Tuning</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 text-zinc-400 border border-zinc-800">INP Fixes</span>
+            </div>
+          </article>
+
+          <article class="cult-card rounded-xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300 mb-5">
+                <i data-lucide="layers" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-base font-semibold text-zinc-100 mb-2">Design Systems &amp; Refactor</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed mb-6">Creación y refactorización de librerías de componentes accesibles y reutilizables en TypeScript, React, Angular y soluciones .NET.</p>
+            </div>
+            <div class="pt-4 border-t border-zinc-800/60 flex flex-wrap gap-1.5">
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 text-zinc-400 border border-zinc-800">TypeScript</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 text-zinc-400 border border-zinc-800">React/Angular</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASOS DE ESTUDIO / WORK -->
+    <section id="casos" class="py-20 border-t border-zinc-800/60">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+          <div>
+            <div class="text-xs font-mono text-zinc-400 uppercase tracking-wider mb-2">Proof of Impact</div>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-100">Casos de Estudio &amp; Resultados</h2>
+          </div>
+          <p class="text-xs text-zinc-400 max-w-xs">Medición antes y después de refactorizaciones técnicas en producción.</p>
+        </div>
+
+        <div class="space-y-6">
+          <article class="cult-card rounded-xl overflow-hidden p-6 sm:p-8">
+            <div class="grid lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-7 space-y-4">
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Fintech SaaS B2B</span>
+                  <span class="text-xs font-mono text-zinc-400">React + TS Audit</span>
+                </div>
+                <h3 class="text-lg font-semibold text-zinc-100">Onboarding Conversion &amp; LCP Optimization</h3>
+                <p class="text-xs text-zinc-400 leading-relaxed">Rediseño heurístico de la secuencia de onboarding y refactorización del bundle inicial en React. Se redujeron los bloqueos del hilo principal de JavaScript.</p>
+              </div>
+
+              <div class="lg:col-span-5 bg-zinc-950/90 p-4 rounded-lg border border-zinc-800/80 space-y-3 font-mono">
+                <div class="flex items-center justify-between text-xs pb-2 border-b border-zinc-800/60">
+                  <span class="text-zinc-400">Métrica</span><span class="text-zinc-400">Antes ➔ Después</span>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-zinc-300">Conversión Onboarding</span>
+                  <div class="flex items-center gap-2"><span class="text-zinc-500 line-through">14.2%</span><span class="text-emerald-400 font-semibold">29.5%</span></div>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-zinc-300">LCP Render Time</span>
+                  <div class="flex items-center gap-2"><span class="text-zinc-500 line-through">3.8s</span><span class="text-zinc-100 font-semibold">1.0s</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPO -->
+    <section id="equipo" class="py-20 border-t border-zinc-800/60 bg-zinc-950/60">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="mb-12">
+          <div class="text-xs font-mono text-zinc-400 uppercase tracking-wider mb-2">Team Overview</div>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-100">Ingenieros al Frente del Proyecto</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <article class="cult-card rounded-xl p-6 flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-100 font-mono font-bold text-xs">JM</div>
+                <div>
+                  <h3 class="text-base font-semibold text-zinc-100">Juan Moore</h3>
+                  <span class="text-xs font-mono text-zinc-400">Lead UX Engineer &amp; Architect</span>
+                </div>
+              </div>
+              <p class="text-xs text-zinc-400 leading-relaxed">Especializado en auditorías heurísticas, accesibilidad (a11y), desarrollo de Design Systems y arquitectura Front-End en React, Angular y TypeScript.</p>
+            </div>
+            <div class="pt-4 border-t border-zinc-800/60 flex items-center justify-between text-xs text-zinc-400">
+              <span>TypeScript / React / A11y</span>
+              <a href="https://github.com/JuaniMoore" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-100 transition-colors inline-flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg> GitHub
+              </a>
+            </div>
+          </article>
+
+          <article class="cult-card rounded-xl p-6 flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-100 font-mono font-bold text-xs">PE</div>
+                <div>
+                  <h3 class="text-base font-semibold text-zinc-100">Co-Lead Engineer</h3>
+                  <span class="text-xs font-mono text-zinc-400">Web Performance Lead</span>
+                </div>
+              </div>
+              <p class="text-xs text-zinc-400 leading-relaxed">Especializado en profilado de rendimiento cliente/servidor, optimización de Core Web Vitals, refactorización de código legado y soluciones .NET / Full-Stack.</p>
+            </div>
+            <div class="pt-4 border-t border-zinc-800/60 flex items-center justify-between text-xs text-zinc-400">
+              <span>Core Web Vitals / .NET / Speed</span>
+              <a href="#contacto" class="hover:text-zinc-100 transition-colors inline-flex items-center gap-1">
+                <i data-lucide="mail" class="w-3.5 h-3.5"></i> Contactar
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="py-20 border-t border-zinc-800/60">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="cult-card rounded-xl p-8 sm:p-10 text-center relative overflow-hidden">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs font-mono mb-6">
+            <i data-lucide="terminal" class="w-3.5 h-3.5 text-zinc-400"></i>
+            <span>AUDITORÍA EXPRESS GRATUITA DE 15 MINUTOS</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-zinc-100 mb-4">¿Revisamos tu producto digital?</h2>
+          <p class="text-xs sm:text-sm text-zinc-400 max-w-lg mx-auto mb-8 leading-relaxed">Envíanos el enlace a tu web o app. Evaluaremos los 3 principales puntos de fricción y velocidad de carga, y te enviaremos un diagnóstico directo en video.</p>
+
+          <div class="flex flex-col sm:flex-row justify-center items-center gap-3">
+            <a href="mailto:juan.moore.ux@gmail.com?subject=Solicitud%20de%20Auditoria%20UX%20%26%20Performance" class="btn-primary-cult w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-xs">
+              <i data-lucide="mail" class="w-4 h-4"></i> Enviar Email Directo
+            </a>
+            <a href="https://wa.me/?text=Hola%2C%20quisiera%20solicitar%20una%20auditor%C3%ADa%20heur%C3%ADstica%20y%20de%20rendimiento%20para%20mi%20sitio%20web" target="_blank" rel="noopener noreferrer" class="btn-secondary-cult w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-xs">
+              <i data-lucide="message-square" class="w-4 h-4"></i> Contactar por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-zinc-800/60 bg-zinc-950 py-10 px-4 sm:px-6 mt-auto">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400 font-mono">
+      <div class="flex items-center gap-2">
+        <div class="w-5 h-5 rounded bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300 font-bold text-[10px]">UX</div>
+        <span class="text-zinc-300">UX Engineering Lab</span>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/JuaniMoore" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-200 transition-colors flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg> GitHub
+        </a>
+        <span>•</span>
+        <a href="mailto:juan.moore.ux@gmail.com" class="hover:text-zinc-200 transition-colors flex items-center gap-1">
+          <i data-lucide="mail" class="w-3.5 h-3.5"></i> Email
+        </a>
+      </div>
+
+      <div>&copy; 2026 Cult UI Edition &bull; WCAG 2.1 AA</div>
     </div>
-  );
-}
+  </footer>
+
+  <!-- JAVASCRIPT: NATIVE SPOTLIGHT GRID CANVAS & INTERACTIONS -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Inicialización de Lucide Icons
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      // 2. Menú Móvil
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          const isExpanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+          mobileBtn.setAttribute('aria-expanded', !isExpanded);
+          mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 3. CANVAS FONDO REACTIVO AL MOUSE (Cult UI Spotlight Grid)
+      const canvas = document.getElementById('bg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let mouseX = -1000;
+      let mouseY = -1000;
+      let targetMouseX = -1000;
+      let targetMouseY = -1000;
+
+      const gridSpacing = 28;
+      const spotlightRadius = 180;
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.scale(dpr, dpr);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      window.addEventListener('mousemove', (e) => {
+        targetMouseX = e.clientX;
+        targetMouseY = e.clientY;
+      });
+
+      window.addEventListener('mouseleave', () => {
+        targetMouseX = -1000;
+        targetMouseY = -1000;
+      });
+
+      function render() {
+        // Suavizado LERP para movimiento sedoso del cursor
+        mouseX += (targetMouseX - mouseX) * 0.15;
+        mouseY += (targetMouseY - mouseY) * 0.15;
+
+        ctx.clearRect(0, 0, width, height);
+
+        const startX = 0;
+        const startY = 0;
+
+        for (let x = startX; x < width; x += gridSpacing) {
+          for (let y = startY; y < height; y += gridSpacing) {
+            const dx = x - mouseX;
+            const dy = y - mouseY;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            let radius = 1;
+            let alpha = 0.15;
+            let r = 113, g = 113, b = 122; // zinc-500 base
+
+            if (dist < spotlightRadius) {
+              const factor = 1 - dist / spotlightRadius;
+              const easeFactor = Math.pow(factor, 2); // curva exponencial suave
+              radius = 1 + easeFactor * 2.8;
+              alpha = 0.15 + easeFactor * 0.65;
+              r = 244; g = 244; b = 245; // zinc-100 resplandor
+            }
+
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+            ctx.fill();
+          }
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      requestAnimationFrame(render);
+    });
+  </script>
+
+</body>
+</html>
