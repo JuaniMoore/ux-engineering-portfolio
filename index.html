@@ -168,6 +168,7 @@
       <!-- NAV LINKS (DESKTOP) -->
       <div class="hidden md:flex items-center gap-6 text-xs font-medium text-zinc-400">
         <a href="#servicios" class="hover:text-zinc-100 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400 rounded px-1.5 py-1">Servicios</a>
+        <a href="#sandbox" class="hover:text-zinc-100 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400 rounded px-1.5 py-1 text-emerald-400 font-mono">Demo UX</a>
         <a href="#casos" class="hover:text-zinc-100 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400 rounded px-1.5 py-1">Casos de Estudio</a>
         <a href="#equipo" class="hover:text-zinc-100 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400 rounded px-1.5 py-1">Equipo</a>
         <a href="#contacto" class="btn-primary-cult px-3.5 py-1.5 text-xs inline-flex items-center gap-1">
@@ -185,6 +186,7 @@
     <!-- MENÚ MÓVIL -->
     <div id="mobile-menu" class="hidden md:hidden border-b border-zinc-800 bg-zinc-950/95 px-4 pt-3 pb-5 space-y-2">
       <a href="#servicios" class="mobile-link block px-3 py-2 rounded-md text-sm font-medium text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900">Servicios</a>
+      <a href="#sandbox" class="mobile-link block px-3 py-2 rounded-md text-sm font-mono text-emerald-400 hover:bg-zinc-900">Demo UX Playground</a>
       <a href="#casos" class="mobile-link block px-3 py-2 rounded-md text-sm font-medium text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900">Casos de Estudio</a>
       <a href="#equipo" class="mobile-link block px-3 py-2 rounded-md text-sm font-medium text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900">Equipo</a>
       <a href="#contacto" class="mobile-link btn-primary-cult block text-center px-4 py-2.5 text-sm">Solicitar Auditoría</a>
@@ -305,6 +307,292 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- UX SANDBOX / ANTI-UX PLAYGROUND (CULT UI DEMO) -->
+    <section id="sandbox" class="py-20 border-t border-zinc-800/60 bg-zinc-950/40 relative overflow-hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        
+        <!-- HEADER DE LA SECCIÓN DE DEMO -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-800 text-zinc-300 text-xs font-mono mb-3 shadow-inner">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" id="status-pulse-ping"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-rose-500" id="status-pulse-dot"></span>
+              </span>
+              <span id="sandbox-badge-text">Interactive UX Lab / Live Simulation</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-100">Anti-UX Playground vs. Ingeniería UX</h2>
+          </div>
+          <p class="text-xs text-zinc-400 max-w-sm leading-relaxed">
+            Un dolor de cabeza visual vs. un flujo perfecto. Observa cómo el reordenamiento de jerarquía y eliminación de ruido salvan la conversión.
+          </p>
+        </div>
+
+        <!-- CONTENEDOR ESTILO INTERACTIVE LAB (CULT UI) -->
+        <div class="relative bg-zinc-900/50 border border-zinc-800 rounded-2xl p-4 sm:p-8 backdrop-blur-md shadow-2xl overflow-hidden transition-all duration-500">
+          
+          <!-- BADGE EN LA ESQUINA -->
+          <div class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20">
+            <span class="text-[11px] font-mono px-3 py-1 rounded-full bg-zinc-950 border border-zinc-800 text-zinc-300 flex items-center gap-1.5 shadow-inner">
+              <i data-lucide="flask-conical" class="w-3.5 h-3.5 text-zinc-400"></i>
+              <span>Live Re-layout Engine</span>
+            </span>
+          </div>
+
+          <!-- CONTROL TOGGLE / SWITCH CENTRADO -->
+          <div class="flex flex-col items-center justify-center mb-8 pt-4 sm:pt-2">
+            <span class="text-[11px] font-mono uppercase text-zinc-400 mb-3 tracking-widest">Cambia el Estado en Tiempo Real</span>
+            
+            <div class="inline-flex items-center p-1.5 bg-zinc-950/90 border border-zinc-800 rounded-full shadow-2xl relative">
+              <button type="button" id="btn-mode-bad" class="relative z-10 px-5 py-2 rounded-full text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2 text-rose-400 bg-rose-500/10 border border-rose-500/40 shadow-lg">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
+                <span>Dolor de Cabeza (Bad UX 🔴)</span>
+              </button>
+              
+              <button type="button" id="btn-mode-good" class="relative z-10 px-5 py-2 rounded-full text-xs font-mono font-medium transition-all duration-300 flex items-center gap-2 text-zinc-400 hover:text-zinc-200 border border-transparent">
+                <span class="w-2 h-2 rounded-full bg-zinc-600"></span>
+                <span>Optimized UX 🟢</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- GRID PRINCIPAL DE LA DEMO -->
+          <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- COLUMNA IZQUIERDA: PANTALLA SIMULADORA DE INTERFAZ -->
+            <div class="lg:col-span-7 bg-zinc-950/90 border border-zinc-800/80 rounded-xl p-4 sm:p-6 flex flex-col justify-between relative min-h-[420px] transition-all duration-500 overflow-hidden shadow-2xl" id="demo-preview-card">
+              
+              <!-- TOAST FLOTANTE DE ÉXITO -->
+              <div id="success-toast" class="opacity-0 translate-y-[-15px] pointer-events-none transition-all duration-500 absolute top-3 left-3 right-3 sm:left-6 sm:right-6 z-30 bg-emerald-950/95 border border-emerald-500/60 text-emerald-300 px-4 py-2.5 rounded-lg text-xs font-medium flex items-center justify-between shadow-2xl shadow-emerald-950/80">
+                <div class="flex items-center gap-2 truncate">
+                  <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400 animate-bounce shrink-0"></i>
+                  <span class="truncate">¡Reordenamiento Fluido! +140% Conversión estimada</span>
+                </div>
+                <span class="font-mono text-[10px] bg-emerald-900/90 px-2 py-0.5 rounded border border-emerald-700/60 text-emerald-100 font-semibold shrink-0 ml-2">WCAG AAA</span>
+              </div>
+
+              <!-- NAV BAR SIMULADA -->
+              <div class="mb-3 flex items-center justify-between pb-3 border-b border-zinc-800/60 transition-colors duration-500" id="sim-header">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80" id="sim-dot-1"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/80" id="sim-dot-2"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80" id="sim-dot-3"></span>
+                  <span class="text-[11px] font-mono text-rose-400/90 ml-2 truncate max-w-[160px] sm:max-w-none transition-colors duration-500" id="preview-url">http://app.legacy-chaos.com/checkout?error=404</span>
+                </div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-950/80 text-rose-300 border border-rose-800/80 transition-all duration-500" id="preview-status-tag">Status: Chaos Mode</span>
+              </div>
+
+              <!-- CONTENEDOR DE CAMPOS Y POPUPS -->
+              <div class="relative my-auto py-2">
+                
+                <!-- POP-UP INTRUSIVO EN BAD UX MODE (SE COLAPSA Y DESAPARECE EN GOOD UX) -->
+                <div id="bad-ux-popup" class="mb-3 p-3 rounded-lg bg-yellow-400 text-zinc-950 border-2 border-dashed border-rose-600 shadow-xl transition-all duration-500 transform opacity-100 max-h-40 overflow-hidden relative">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="animate-spin text-base">⚠️</span>
+                      <div>
+                        <div class="text-xs font-black uppercase tracking-tight text-rose-900">¡SUSCRÍBETE AHORA O PIERDES EL DESCUENTO!</div>
+                        <div class="text-[10px] font-bold text-zinc-800">Recibe 50 emails al día. Tiempo restante: <span class="bg-rose-600 text-white px-1 font-mono">00:04</span></div>
+                      </div>
+                    </div>
+                    <span class="text-[9px] bg-zinc-900 text-white px-1.5 py-0.5 rounded font-mono cursor-pointer hover:bg-rose-600">x</span>
+                  </div>
+                </div>
+
+                <!-- FORMULARIO BAD UX (COLORES CHILLONES, 8 INPUTS Y BOTONES TRICKEADOS) -->
+                <div id="bad-ux-form" class="space-y-3 transition-all duration-500 opacity-100">
+                  
+                  <div class="p-2.5 rounded bg-purple-950/70 border border-purple-800/80 text-[11px] text-yellow-300 font-serif flex items-center justify-between">
+                    <span class="flex items-center gap-1.5">
+                      <i data-lucide="alert-octagon" class="w-3.5 h-3.5 text-rose-400"></i>
+                      <span>Formulario Abrumador &amp; Desalineado</span>
+                    </span>
+                    <span class="text-[9px] bg-rose-600 text-white px-1.5 py-0.5 font-mono">8 Obligatorios</span>
+                  </div>
+
+                  <!-- GRID DE CAMPOS DESORDENADOS CON LABELS NEÓN Y INPUTS LIME -->
+                  <div class="grid grid-cols-2 gap-2 text-[10px]" id="bad-ux-fields-grid">
+                    <div class="bg-rose-950/30 p-1.5 rounded border border-rose-900/50">
+                      <label class="block text-yellow-400 font-bold mb-0.5 font-serif">1. Nombre Completo *</label>
+                      <input type="text" placeholder="EJ: JUAN PEREZ (SIN TILDES!)" disabled class="w-full bg-zinc-900 border-2 border-lime-500/70 text-lime-300 px-2 py-1 rounded font-mono text-[9px] cursor-not-allowed">
+                    </div>
+                    <div class="bg-purple-950/30 p-1.5 rounded border border-purple-900/50">
+                      <label class="block text-purple-300 font-bold mb-0.5 font-mono">2. Segundo Nombre *</label>
+                      <input type="text" placeholder="Campo OBLIGATORIO..." disabled class="w-full bg-zinc-900 border border-rose-600/80 text-rose-400 px-2 py-1 rounded font-mono text-[9px] cursor-not-allowed">
+                    </div>
+                    <div class="bg-purple-950/30 p-1.5 rounded border border-purple-900/50">
+                      <label class="block text-yellow-400 font-bold mb-0.5 font-serif">3. Nombre del Abuelo *</label>
+                      <input type="text" placeholder="Requerido para verificación" disabled class="w-full bg-zinc-900 border border-yellow-500 text-yellow-400 px-2 py-1 rounded font-mono text-[9px] cursor-not-allowed">
+                    </div>
+                    <div class="bg-rose-950/30 p-1.5 rounded border border-rose-900/50">
+                      <label class="block text-rose-400 font-bold mb-0.5 font-mono">4. Código Postal Alt. *</label>
+                      <input type="text" placeholder="Código de 8 dígitos..." disabled class="w-full bg-zinc-900 border border-lime-500 text-lime-400 px-2 py-1 rounded font-mono text-[9px] cursor-not-allowed">
+                    </div>
+                    <div class="bg-rose-950/30 p-1.5 rounded border border-rose-900/50">
+                      <label class="block text-yellow-400 font-bold mb-0.5 font-serif">5. Teléfono Fijo *</label>
+                      <input type="text" placeholder="Incluya código de área..." disabled class="w-full bg-zinc-900 border border-purple-500 text-purple-300 px-2 py-1 rounded font-mono text-[9px] cursor-not-allowed">
+                    </div>
+                    <div class="bg-purple-950/30 p-1.5 rounded border border-purple-900/50">
+                      <label class="block text-purple-300 font-bold mb-0.5 font-mono">6. Número de Fax *</label>
+                      <input type="text" placeholder="Número de Fax..." disabled class="w-full bg-zinc-900 border border-rose-500 text-rose-400 px-2 py-1 rounded font-mono text-[9px] cursor-not-allowed">
+                    </div>
+                    <div class="bg-purple-950/30 p-1.5 rounded border border-purple-900/50">
+                      <label class="block text-yellow-400 font-bold mb-0.5 font-serif">7. Licencia / ID *</label>
+                      <input type="text" placeholder="ID de documento..." disabled class="w-full bg-zinc-900 border border-yellow-500 text-yellow-300 px-2 py-1 rounded font-mono text-[9px] cursor-not-allowed">
+                    </div>
+                    <div class="bg-rose-950/30 p-1.5 rounded border border-rose-900/50">
+                      <label class="block text-rose-400 font-bold mb-0.5 font-mono">8. Cód. Seguridad *</label>
+                      <input type="text" placeholder="Últimos 4 dígitos..." disabled class="w-full bg-zinc-900 border border-rose-500 text-rose-400 px-2 py-1 rounded font-mono text-[9px] cursor-not-allowed">
+                    </div>
+                  </div>
+                  
+                  <!-- BOTONES TRICKEADOS EN LUGAR INCORRECTO: CANCELAR ES VERDE GIGANTE Y PAGAR ES DIMINUTO OSCURO -->
+                  <div class="pt-2 flex items-center justify-between gap-2 border-t border-purple-900/60">
+                    <button type="button" class="bg-emerald-500 text-zinc-950 font-black text-xs px-4 py-2 rounded shadow-lg animate-bounce uppercase">
+                      ¡CANCELAR Y BORRAR TODO! ❌
+                    </button>
+                    
+                    <button type="button" class="text-[9px] bg-[#1a1a1e] text-[#3f3f46] border border-[#27272a] px-2 py-1 rounded cursor-not-allowed font-mono select-none">
+                      Continuar y Pagar (Inaccesible 10px)
+                    </button>
+                  </div>
+                </div>
+
+                <!-- FORMULARIO OPTIMIZADO (FLUIDO, 1 SOLO CAMPO Y BOTÓN ACCESIBLE) -->
+                <div id="good-ux-form" class="hidden space-y-4 transition-all duration-500 opacity-0 transform scale-95">
+                  <div class="text-xs text-emerald-400 font-mono flex items-center gap-1.5 mb-1">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span>Flujo Optimizado: 1 Clic &amp; Cero Distracciones</span>
+                  </div>
+                  <p class="text-xs text-zinc-300">Reordenamiento automático de jerarquía, eliminación de popups y foco en la conversión.</p>
+
+                  <div class="flex flex-col sm:flex-row gap-2.5">
+                    <div class="relative flex-grow">
+                      <input type="email" placeholder="tu.email@empresa.com" class="w-full bg-zinc-900 border border-zinc-700 text-zinc-100 px-4 py-3 rounded-lg text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all font-mono" value="alex@fintech.io" readonly>
+                    </div>
+                    
+                    <!-- BOTÓN CTA OPTIMIZADO -->
+                    <button type="button" class="btn-primary-cult px-6 py-3 text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap bg-emerald-400 text-zinc-950 hover:bg-emerald-300 transition-all shadow-lg shadow-emerald-500/20">
+                      <span>Comenzar Ahora</span>
+                      <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-4 text-[11px] font-mono text-zinc-400 pt-1">
+                    <span class="flex items-center gap-1 text-emerald-400"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Sin tarjeta de crédito</span>
+                    <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-zinc-400"></i> Setup en 30 segundos</span>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- PIE DE LA DEMO CON MUESTRA DE ACCESIBILIDAD -->
+              <div class="pt-3 border-t border-zinc-800/60 flex items-center justify-between text-[11px] font-mono">
+                <span id="preview-contrast-label" class="text-rose-400 font-bold">Contraste: 1.2:1 (Violación WCAG)</span>
+                <span id="preview-target-label" class="text-rose-400 font-bold">Target: 20px x 14px (Falla Táctil)</span>
+              </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: PANEL DE MÉTRICAS DINÁMICAS (LIGHTHOUSE, CLS, CONVERSIÓN) -->
+            <div class="lg:col-span-5 bg-zinc-950/90 border border-zinc-800/80 rounded-xl p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
+              
+              <div>
+                <div class="flex items-center justify-between pb-3 mb-4 border-b border-zinc-800/60">
+                  <span class="text-xs font-mono text-zinc-400 uppercase tracking-wider flex items-center gap-2">
+                    <i data-lucide="activity" class="w-3.5 h-3.5 text-zinc-400"></i>
+                    Métricas de Impacto
+                  </span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-950/80 text-rose-300 border border-rose-800/80" id="metrics-status-badge">Estado: Crítico</span>
+                </div>
+
+                <div class="space-y-4">
+                  
+                  <!-- LIGHTHOUSE SCORE -->
+                  <div class="p-3.5 rounded-lg bg-zinc-900/60 border border-zinc-800/80">
+                    <div class="flex justify-between items-center mb-2">
+                      <span class="text-xs text-zinc-300 font-mono">Puntaje Lighthouse</span>
+                      <span id="metric-lh-val" class="text-sm font-mono font-bold text-rose-400">24 / 100</span>
+                    </div>
+                    <div class="w-full bg-zinc-950 rounded-full h-2 overflow-hidden border border-zinc-800">
+                      <div id="metric-lh-bar" class="bg-rose-500 h-2 rounded-full transition-all duration-500" style="width: 24%"></div>
+                    </div>
+                  </div>
+
+                  <!-- CLS METRIC -->
+                  <div class="p-3.5 rounded-lg bg-zinc-900/60 border border-zinc-800/80">
+                    <div class="flex justify-between items-start gap-2">
+                      <div>
+                        <span class="text-xs text-zinc-300 font-mono block">Cumulative Layout Shift (CLS)</span>
+                        <span class="text-[10px] text-zinc-400">Movimiento brusco por Popups</span>
+                      </div>
+                      <span id="metric-cls-val" class="text-sm sm:text-base font-mono font-bold text-rose-400 whitespace-nowrap">0.78s ⚠️</span>
+                    </div>
+                  </div>
+
+                  <!-- METRICA DE IMPACTO EN CONVERSIÓN -->
+                  <div class="p-3.5 rounded-lg bg-zinc-900/60 border border-zinc-800/80">
+                    <div class="flex justify-between items-start gap-2">
+                      <div>
+                        <span class="text-xs text-zinc-300 font-mono block" id="metric-conv-label">Abandono de Usuario</span>
+                        <span id="metric-friction-sub" class="text-[10px] text-zinc-400">Popups + 8 inputs desordenados</span>
+                      </div>
+                      <span id="metric-conv-val" class="text-xs sm:text-sm font-mono font-bold text-rose-400 whitespace-nowrap shrink-0">89% Pérdida</span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- NOTA TÉCNICA DE DIAGNÓSTICO -->
+              <div class="mt-6 pt-4 border-t border-zinc-800/60 text-xs text-zinc-400 leading-relaxed font-mono" id="metrics-note">
+                <span class="text-rose-400 font-semibold">Diagnóstico Bad UX:</span> El choque cromático, la trampa de botones (Cancelar en verde) y el popup intrusivo ahuyentan al 89% de los visitantes.
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- SECCIÓN INTERACTIVA EXPLICATIVA: TARJETAS DE ANÁLISIS DE FRICCIÓN -->
+          <div class="mt-8 pt-6 border-t border-zinc-800/80">
+            <div class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-4 flex items-center gap-2">
+              <i data-lucide="layers" class="w-4 h-4 text-zinc-400"></i>
+              <span>Desglose de Ingeniería UX: ¿Qué problema solucionamos?</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs" id="friction-breakdown-grid">
+              
+              <div class="p-3.5 rounded-xl bg-zinc-950/80 border border-rose-900/40 hover:border-zinc-700 transition-all cursor-pointer group" id="card-fric-1">
+                <div class="text-[10px] font-mono text-rose-400 font-bold mb-1 group-hover:text-emerald-400 transition-colors" id="fric-tag-1">🔴 Fricción #1</div>
+                <div class="font-semibold text-zinc-200 mb-1" id="fric-title-1">Jerarquía Visual Invertida</div>
+                <div class="text-[11px] text-zinc-400 leading-normal" id="fric-desc-1">El botón de cancelar llama más la atención que el botón de conversión verdadero.</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-zinc-950/80 border border-rose-900/40 hover:border-zinc-700 transition-all cursor-pointer group" id="card-fric-2">
+                <div class="text-[10px] font-mono text-rose-400 font-bold mb-1 group-hover:text-emerald-400 transition-colors" id="fric-tag-2">🔴 Fricción #2</div>
+                <div class="font-semibold text-zinc-200 mb-1" id="fric-title-2">Ruido Cognitivo &amp; Popups</div>
+                <div class="text-[11px] text-zinc-400 leading-normal" id="fric-desc-2">Banners amarillos y alertas de cuenta regresiva generan estrés innecesario.</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-zinc-950/80 border border-rose-900/40 hover:border-zinc-700 transition-all cursor-pointer group" id="card-fric-3">
+                <div class="text-[10px] font-mono text-rose-400 font-bold mb-1 group-hover:text-emerald-400 transition-colors" id="fric-tag-3">🔴 Fricción #3</div>
+                <div class="font-semibold text-zinc-200 mb-1" id="fric-title-3">Exceso de Formularios</div>
+                <div class="text-[11px] text-zinc-400 leading-normal" id="fric-desc-3">Solicitar 8 campos irrelevantes causa un 70% de abandono en el primer paso.</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-zinc-950/80 border border-rose-900/40 hover:border-zinc-700 transition-all cursor-pointer group" id="card-fric-4">
+                <div class="text-[10px] font-mono text-rose-400 font-bold mb-1 group-hover:text-emerald-400 transition-colors" id="fric-tag-4">🔴 Fricción #4</div>
+                <div class="font-semibold text-zinc-200 mb-1" id="fric-title-4">Falta de Accesibilidad</div>
+                <div class="text-[11px] text-zinc-400 leading-normal" id="fric-desc-4">Contraste de 1.2:1 imposible de leer y objetivos de toque diminutos en celular.</div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
       </div>
     </section>
 
@@ -514,9 +802,9 @@
       });
 
       function render() {
-        // Suavizado LERP para movimiento sedoso del cursor
-        mouseX += (targetMouseX - mouseX) * 0.15;
-        mouseY += (targetMouseY - mouseY) * 0.15;
+        // Suavizado LERP rápido (0.55) para seguimiento ultra-reactivo del mouse sin lag
+        mouseX += (targetMouseX - mouseX) * 0.55;
+        mouseY += (targetMouseY - mouseY) * 0.55;
 
         ctx.clearRect(0, 0, width, height);
 
@@ -549,6 +837,245 @@
         }
 
         requestAnimationFrame(render);
+      }
+
+      // 4. UX SANDBOX / ANTI-UX PLAYGROUND INTERACTION LOGIC
+      const btnBad = document.getElementById('btn-mode-bad');
+      const btnGood = document.getElementById('btn-mode-good');
+      const badPopup = document.getElementById('bad-ux-popup');
+      const badForm = document.getElementById('bad-ux-form');
+      const goodForm = document.getElementById('good-ux-form');
+      const successToast = document.getElementById('success-toast');
+
+      const metricLhVal = document.getElementById('metric-lh-val');
+      const metricLhBar = document.getElementById('metric-lh-bar');
+      const metricClsVal = document.getElementById('metric-cls-val');
+      const metricConvLabel = document.getElementById('metric-conv-label');
+      const metricConvVal = document.getElementById('metric-conv-val');
+      const metricFrictionSub = document.getElementById('metric-friction-sub');
+      const metricsStatusBadge = document.getElementById('metrics-status-badge');
+      const metricsNote = document.getElementById('metrics-note');
+      
+      const previewUrl = document.getElementById('preview-url');
+      const previewStatusTag = document.getElementById('preview-status-tag');
+      const previewContrastLabel = document.getElementById('preview-contrast-label');
+      const previewTargetLabel = document.getElementById('preview-target-label');
+      
+      const statusPulsePing = document.getElementById('status-pulse-ping');
+      const statusPulseDot = document.getElementById('status-pulse-dot');
+      const sandboxBadgeText = document.getElementById('sandbox-badge-text');
+
+      // Tarjetas de Desglose de Fricción
+      const fricTag1 = document.getElementById('fric-tag-1');
+      const fricTitle1 = document.getElementById('fric-title-1');
+      const fricDesc1 = document.getElementById('fric-desc-1');
+      const cardFric1 = document.getElementById('card-fric-1');
+
+      const fricTag2 = document.getElementById('fric-tag-2');
+      const fricTitle2 = document.getElementById('fric-title-2');
+      const fricDesc2 = document.getElementById('fric-desc-2');
+      const cardFric2 = document.getElementById('card-fric-2');
+
+      const fricTag3 = document.getElementById('fric-tag-3');
+      const fricTitle3 = document.getElementById('fric-title-3');
+      const fricDesc3 = document.getElementById('fric-desc-3');
+      const cardFric3 = document.getElementById('card-fric-3');
+
+      const fricTag4 = document.getElementById('fric-tag-4');
+      const fricTitle4 = document.getElementById('fric-title-4');
+      const fricDesc4 = document.getElementById('fric-desc-4');
+      const cardFric4 = document.getElementById('card-fric-4');
+
+      function setUXMode(mode) {
+        if (mode === 'bad') {
+          // Switch botones estado
+          btnBad.className = "relative z-10 px-5 py-2 rounded-full text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2 text-rose-400 bg-rose-500/10 border border-rose-500/40 shadow-lg";
+          btnBad.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span><span>Dolor de Cabeza (Bad UX 🔴)</span>`;
+          
+          btnGood.className = "relative z-10 px-5 py-2 rounded-full text-xs font-mono font-medium transition-all duration-300 flex items-center gap-2 text-zinc-400 hover:text-zinc-200 border border-transparent";
+          btnGood.innerHTML = `<span class="w-2 h-2 rounded-full bg-zinc-600"></span><span>Optimized UX 🟢</span>`;
+
+          // Restaurar Pop-up ruidoso
+          if (badPopup) {
+            badPopup.classList.remove('hidden');
+            setTimeout(() => {
+              badPopup.className = "mb-3 p-3 rounded-lg bg-yellow-400 text-zinc-950 border-2 border-dashed border-rose-600 shadow-xl transition-all duration-500 transform opacity-100 max-h-40 overflow-hidden relative";
+            }, 10);
+          }
+
+          // Transición fluida a Formulario Caótico Bad UX
+          goodForm.classList.add('opacity-0', 'scale-95');
+          setTimeout(() => {
+            goodForm.classList.add('hidden');
+            badForm.classList.remove('hidden');
+            setTimeout(() => {
+              badForm.classList.remove('opacity-0', 'scale-95');
+              badForm.classList.add('opacity-100', 'scale-100');
+            }, 20);
+          }, 150);
+
+          // Ocultar toast flotante
+          successToast.classList.add('opacity-0', 'translate-y-[-15px]', 'pointer-events-none');
+          successToast.classList.remove('opacity-100', 'translate-y-0');
+
+          // Preview header bad state
+          previewUrl.textContent = "http://app.legacy-chaos.com/checkout?error=404";
+          previewUrl.className = "text-[11px] font-mono text-rose-400/90 ml-2 truncate max-w-[160px] sm:max-w-none transition-colors duration-500";
+          previewStatusTag.textContent = "Status: Chaos Mode";
+          previewStatusTag.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-rose-950/80 text-rose-300 border border-rose-800/80 transition-all duration-500";
+          
+          previewContrastLabel.textContent = "Contraste: 1.2:1 (Violación WCAG)";
+          previewContrastLabel.className = "text-rose-400 font-bold";
+          previewTargetLabel.textContent = "Target: 20px x 14px (Falla Táctil)";
+          previewTargetLabel.className = "text-rose-400 font-bold";
+
+          // Métricas a Rojo
+          metricLhVal.textContent = "24 / 100";
+          metricLhVal.className = "text-sm font-mono font-bold text-rose-400";
+          metricLhBar.style.width = "24%";
+          metricLhBar.className = "bg-rose-500 h-2 rounded-full transition-all duration-500";
+
+          metricClsVal.textContent = "0.78s ⚠️";
+          metricClsVal.className = "text-base font-mono font-bold text-rose-400";
+
+          if (metricConvLabel) metricConvLabel.textContent = "Abandono de Usuario";
+          metricConvVal.textContent = "89% Pérdida";
+          metricConvVal.className = "text-xs sm:text-sm font-mono font-bold text-rose-400 whitespace-nowrap shrink-0";
+          metricFrictionSub.textContent = "Popups + 8 inputs desordenados";
+
+          metricsStatusBadge.textContent = "Estado: Crítico";
+          metricsStatusBadge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-rose-950/80 text-rose-300 border border-rose-800/80";
+
+          metricsNote.innerHTML = `<span class="text-rose-400 font-semibold">Diagnóstico Bad UX:</span> El choque cromático, la trampa de botones (Cancelar en verde) y el popup intrusivo ahuyentan al 89% de los visitantes.`;
+
+          statusPulsePing.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75";
+          statusPulseDot.className = "relative inline-flex rounded-full h-2 w-2 bg-rose-500";
+          sandboxBadgeText.textContent = "Interactive UX Lab / Live Simulation";
+
+          // Actualizar Tarjetas de Fricción a Rojo
+          fricTag1.textContent = "🔴 Fricción #1";
+          fricTag1.className = "text-[10px] font-mono text-rose-400 font-bold mb-1 transition-colors";
+          fricTitle1.textContent = "Jerarquía Visual Invertida";
+          fricDesc1.textContent = "El botón de cancelar llama más la atención que el botón de conversión verdadero.";
+          cardFric1.className = "p-3.5 rounded-xl bg-zinc-950/80 border border-rose-900/40 hover:border-zinc-700 transition-all cursor-pointer group";
+
+          fricTag2.textContent = "🔴 Fricción #2";
+          fricTag2.className = "text-[10px] font-mono text-rose-400 font-bold mb-1 transition-colors";
+          fricTitle2.textContent = "Ruido Cognitivo & Popups";
+          fricDesc2.textContent = "Banners amarillos y alertas de cuenta regresiva generan estrés innecesario.";
+          cardFric2.className = "p-3.5 rounded-xl bg-zinc-950/80 border border-rose-900/40 hover:border-zinc-700 transition-all cursor-pointer group";
+
+          fricTag3.textContent = "🔴 Fricción #3";
+          fricTag3.className = "text-[10px] font-mono text-rose-400 font-bold mb-1 transition-colors";
+          fricTitle3.textContent = "Exceso de Formularios";
+          fricDesc3.textContent = "Solicitar 8 campos irrelevantes causa un 70% de abandono en el primer paso.";
+          cardFric3.className = "p-3.5 rounded-xl bg-zinc-950/80 border border-rose-900/40 hover:border-zinc-700 transition-all cursor-pointer group";
+
+          fricTag4.textContent = "🔴 Fricción #4";
+          fricTag4.className = "text-[10px] font-mono text-rose-400 font-bold mb-1 transition-colors";
+          fricTitle4.textContent = "Falta de Accesibilidad";
+          fricDesc4.textContent = "Contraste de 1.2:1 imposible de leer y objetivos de toque diminutos en celular.";
+          cardFric4.className = "p-3.5 rounded-xl bg-zinc-950/80 border border-rose-900/40 hover:border-zinc-700 transition-all cursor-pointer group";
+
+        } else {
+          // Switch botones estado
+          btnGood.className = "relative z-10 px-5 py-2 rounded-full text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2 text-emerald-400 bg-emerald-500/10 border border-emerald-500/40 shadow-lg";
+          btnGood.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span><span>Optimized UX 🟢</span>`;
+
+          btnBad.className = "relative z-10 px-5 py-2 rounded-full text-xs font-mono font-medium transition-all duration-300 flex items-center gap-2 text-zinc-400 hover:text-zinc-200 border border-transparent";
+          btnBad.innerHTML = `<span class="w-2 h-2 rounded-full bg-zinc-600"></span><span>Dolor de Cabeza (Bad UX 🔴)</span>`;
+
+          // Colapsar y Desaparecer Pop-up Ruidoso con Animación Suave
+          if (badPopup) {
+            badPopup.className = "mb-0 p-0 border-0 opacity-0 max-h-0 overflow-hidden transition-all duration-500 transform scale-90";
+            setTimeout(() => badPopup.classList.add('hidden'), 500);
+          }
+
+          // Transición micro-animación fluida entre formularios (Reacomodo de campos)
+          badForm.classList.add('opacity-0', 'scale-95');
+          setTimeout(() => {
+            badForm.classList.add('hidden');
+            goodForm.classList.remove('hidden');
+            setTimeout(() => {
+              goodForm.classList.remove('opacity-0', 'scale-95');
+              goodForm.classList.add('opacity-100', 'scale-100');
+            }, 20);
+          }, 150);
+
+          // Mostrar toast flotante de éxito
+          setTimeout(() => {
+            successToast.classList.remove('opacity-0', 'translate-y-[-15px]', 'pointer-events-none');
+            successToast.classList.add('opacity-100', 'translate-y-0');
+          }, 250);
+
+          // Header preview badges a Verde Cult UI
+          previewUrl.textContent = "https://app.cult-ui.com/checkout";
+          previewUrl.className = "text-[11px] font-mono text-emerald-400/90 ml-2 truncate max-w-[160px] sm:max-w-none transition-colors duration-500";
+          previewStatusTag.textContent = "Status: Zero Friction";
+          previewStatusTag.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/80 transition-all duration-500";
+          
+          previewContrastLabel.textContent = "Contraste: 14.5:1 (WCAG AAA)";
+          previewContrastLabel.className = "text-emerald-400 font-bold";
+          previewTargetLabel.textContent = "Target: 48px Touch Area";
+          previewTargetLabel.className = "text-emerald-400 font-bold";
+
+          // Métricas a Verde
+          metricLhVal.textContent = "99 / 100";
+          metricLhVal.className = "text-sm font-mono font-bold text-emerald-400";
+          metricLhBar.style.width = "99%";
+          metricLhBar.className = "bg-emerald-500 h-2 rounded-full transition-all duration-500";
+
+          metricClsVal.textContent = "0.01s ✨";
+          metricClsVal.className = "text-base font-mono font-bold text-emerald-400";
+
+          if (metricConvLabel) metricConvLabel.textContent = "Impacto en Conversión";
+          metricConvVal.textContent = "+140% Conversión";
+          metricConvVal.className = "text-xs sm:text-sm font-mono font-bold text-emerald-400 whitespace-nowrap shrink-0";
+          metricFrictionSub.textContent = "Reordenamiento limpio de 1 clic";
+
+          metricsStatusBadge.textContent = "Estado: Excelente";
+          metricsStatusBadge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/80";
+
+          metricsNote.innerHTML = `<span class="text-emerald-400 font-semibold">Solución UX Engineering:</span> 1 solo input con foco claro, eliminación total de popups y botón táctil primario con estándar WCAG AAA.`;
+
+          statusPulsePing.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75";
+          statusPulseDot.className = "relative inline-flex rounded-full h-2 w-2 bg-emerald-500";
+          sandboxBadgeText.textContent = "Optimized State Active";
+
+          // Actualizar Tarjetas de Fricción a Verde (Solución UX)
+          fricTag1.textContent = "🟢 Solución #1";
+          fricTag1.className = "text-[10px] font-mono text-emerald-400 font-bold mb-1 transition-colors";
+          fricTitle1.textContent = "Foco & Jerarquía Primaria";
+          fricDesc1.textContent = "El CTA primario se destaca en verde esmeralda y el botón engañoso fue eliminado.";
+          cardFric1.className = "p-3.5 rounded-xl bg-zinc-950/80 border border-emerald-900/50 hover:border-emerald-700 transition-all cursor-pointer group";
+
+          fricTag2.textContent = "🟢 Solución #2";
+          fricTag2.className = "text-[10px] font-mono text-emerald-400 font-bold mb-1 transition-colors";
+          fricTitle2.textContent = "Limpieza Cognitiva";
+          fricDesc2.textContent = "Popups colapsados y ambiente sobrio que genera confianza inmediata.";
+          cardFric2.className = "p-3.5 rounded-xl bg-zinc-950/80 border border-emerald-900/50 hover:border-emerald-700 transition-all cursor-pointer group";
+
+          fricTag3.textContent = "🟢 Solución #3";
+          fricTag3.className = "text-[10px] font-mono text-emerald-400 font-bold mb-1 transition-colors";
+          fricTitle3.textContent = "Formulario de 1 Clic";
+          fricDesc3.textContent = "Reducción de 8 inputs a 1 solo campo con autocompletado y validación inmediata.";
+          cardFric3.className = "p-3.5 rounded-xl bg-zinc-950/80 border border-emerald-900/50 hover:border-emerald-700 transition-all cursor-pointer group";
+
+          fricTag4.textContent = "🟢 Solución #4";
+          fricTag4.className = "text-[10px] font-mono text-emerald-400 font-bold mb-1 transition-colors";
+          fricTitle4.textContent = "Accesibilidad WCAG AAA";
+          fricDesc4.textContent = "Contraste de 14.5:1 y área de toque de 48px conforme a guías de accesibilidad.";
+          cardFric4.className = "p-3.5 rounded-xl bg-zinc-950/80 border border-emerald-900/50 hover:border-emerald-700 transition-all cursor-pointer group";
+        }
+
+        if (window.lucide) {
+          lucide.createIcons();
+        }
+      }
+
+      if (btnBad && btnGood) {
+        btnBad.addEventListener('click', () => setUXMode('bad'));
+        btnGood.addEventListener('click', () => setUXMode('good'));
       }
 
       requestAnimationFrame(render);
